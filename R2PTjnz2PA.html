@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yna Marie Abella — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF7F2;
+    --warm-sand: #E8E0D0;
+    --terracotta: #C47A5A;
+    --terracotta-dark: #9B5B3E;
+    --forest: #2C3E2D;
+    --forest-light: #4A6741;
+    --ink: #1A1A18;
+    --muted: #7A7A72;
+    --white: #FFFFFF;
+    --accent-gold: #D4A853;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(250,247,242,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--warm-sand); display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terracotta); }
+  .hero { min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 4rem 3rem 4rem 4rem; gap: 3rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -80px; top: -80px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(196,122,90,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 30px; height: 1.5px; background: var(--terracotta); }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; color: var(--ink); margin-bottom: 0.5rem; }
+  .hero-name em { font-style: italic; color: var(--terracotta); }
+  .hero-title { font-size: 1.05rem; color: var(--muted); font-weight: 300; margin-bottom: 2rem; letter-spacing: 0.01em; }
+  .hero-desc { font-size: 1rem; color: var(--ink); max-width: 440px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--forest); color: var(--cream); border: none; padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; cursor: pointer; border-radius: 2px; transition: background 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--forest-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; cursor: pointer; border-radius: 2px; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+  .hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; position: relative; }
+  .avatar-frame { width: 300px; height: 360px; background: var(--warm-sand); border-radius: 180px 180px 40px 40px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative; border: 2px solid var(--warm-sand); }
+  .avatar-initials { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 4rem; font-style: italic; color: var(--terracotta); background: linear-gradient(160deg, #EDE5D8 0%, #D9CEBD 100%); }
+  .avatar-tag { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); background: var(--terracotta); color: white; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 20px; white-space: nowrap; }
+  .stats-row { display: flex; gap: 2rem; margin-top: 2rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+  section { padding: 5rem 3rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; color: var(--ink); margin-bottom: 1.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; background: var(--warm-sand); border: 1.5px solid var(--warm-sand); }
+  .service-card { background: var(--cream); padding: 2.5rem 2rem; transition: background 0.2s; cursor: default; }
+  .service-card:hover { background: var(--white); }
+  .service-icon { width: 44px; height: 44px; background: var(--terracotta); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.2rem; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.7rem; }
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .skills-section { background: var(--forest); color: var(--cream); }
+  .skills-section .section-eyebrow { color: var(--accent-gold); }
+  .skills-section .section-title { color: var(--cream); }
+  .skills-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+  .skill-group-title { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 1.2rem; font-weight: 500; }
+  .skill-item { margin-bottom: 1.2rem; }
+  .skill-name { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 400; color: var(--cream); margin-bottom: 0.5rem; }
+  .skill-bar-bg { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; background: var(--terracotta); border-radius: 2px; animation: barGrow 1s ease forwards; }
+  @keyframes barGrow { from { width: 0; } }
+  .tools-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .chip { font-size: 0.8rem; padding: 0.35rem 0.9rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; color: rgba(250,247,242,0.8); letter-spacing: 0.04em; }
+  .timeline { position: relative; padding-left: 2rem; margin-top: 2.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1.5px; background: var(--warm-sand); }
+  .timeline-item { position: relative; padding: 0 0 3rem 2rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--cream); }
+  .timeline-date { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .timeline-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .timeline-bullets li { font-size: 0.9rem; color: var(--ink); padding-left: 1rem; position: relative; line-height: 1.6; }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--terracotta); }
+  .portfolio-section { background: var(--white); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .portfolio-card { border-radius: 4px; overflow: hidden; border: 1px solid var(--warm-sand); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; background: var(--cream); }
+  .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .portfolio-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-family: 'Playfair Display', serif; font-style: italic; color: var(--white); }
+  .portfolio-info { padding: 1.2rem; }
+  .portfolio-tag { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+  .portfolio-title { font-size: 0.95rem; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .testimonial-section { background: var(--cream); }
+  .testimonial-card { background: var(--white); border-left: 3px solid var(--terracotta); padding: 2.5rem 3rem; border-radius: 0 8px 8px 0; margin-top: 2.5rem; position: relative; }
+  .testimonial-quote { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; line-height: 1.7; color: var(--ink); margin-bottom: 1.5rem; }
+  .testimonial-author { font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; }
+  .big-quote { position: absolute; top: 1.5rem; right: 2rem; font-family: 'Playfair Display', serif; font-size: 6rem; color: var(--warm-sand); line-height: 1; pointer-events: none; user-select: none; }
+  .contact-section { background: var(--ink); color: var(--cream); text-align: center; }
+  .contact-section .section-eyebrow { color: var(--terracotta); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-grid { display: flex; justify-content: center; gap: 3rem; margin: 3rem 0; flex-wrap: wrap; }
+  .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .contact-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,247,242,0.4); }
+  .contact-value { font-size: 0.95rem; color: var(--cream); }
+  .contact-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.1); align-self: center; }
+  .availability-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(196,122,90,0.2); border: 1px solid rgba(196,122,90,0.4); color: var(--terracotta); font-size: 0.82rem; padding: 0.5rem 1.2rem; border-radius: 20px; margin-bottom: 2rem; letter-spacing: 0.05em; }
+  .availability-dot { width: 7px; height: 7px; background: #5CB85C; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.3); } }
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); text-align: center; padding: 1.5rem; font-size: 0.8rem; color: rgba(250,247,242,0.3); }
+</style>
+<style id="htmlpub-breakpoint-visibility">@media (max-width: 767px) { .hp-hide-mobile { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1199px) { .hp-hide-tablet { display: none !important; } }
+@media (min-width: 1200px) { .hp-hide-desktop { display: none !important; } }</style><style>#htmlpub-link-input::placeholder{color:rgba(0,0,0,0.40);}ul,ol{padding:20px;}</style><style>#htmlpub-link-input::placeholder{color:rgba(0,0,0,0.40);}ul,ol{padding:20px;}</style></head>
+<body style="">
+
+<nav style="">
+  <div class="nav-logo" style="">Yna Marie Abella</div>
+  <ul class="nav-links" style="">
+    <li style=""><a href="#services" style="">Services</a></li>
+    <li style=""><a href="#experience" style="">Experience</a></li>
+    <li><a href="#work" style="">Work</a></li>
+    <li style=""><a href="#contact" style="">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="">
+  <div class="hero-text" style="">
+    <div class="hero-eyebrow" style="">Available for remote work</div>
+    
+    <h1 class="hero-name" style="">Yna Marie<br><em style="">Abella</em></h1><p class="hero-title" style="">Virtual Assistant · Social Media Manager · Content Creator</p>
+    <p class="hero-desc" style="">I help brands show up beautifully online — from scroll-stopping visuals to consistent content strategies. 15+ months supporting a US-based client, night-shift ready, and detail-obsessed.</p>
+    <div class="hero-ctas" style="">
+      <a href="#contact" class="btn-primary">Work with me</a>
+      <a href="#work" class="btn-outline" style="">See my work</a>
+    </div>
+  </div>
+  
+<div class="hero-visual" style="" data-htmlpub-settled="1">
+    
+    <div style="position: relative;">
+      <div class="avatar-frame" style="">
+        <div class="avatar-initials" style=""><img src="/api/library/qxi3l2j6lkxwfkpthzpot03e" alt="Yna's profile" style="max-width: 100%; height: auto; object-fit: fill;"><br></div><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(44, 62, 45), rgb(74, 103, 65));" data-htmlpub-settled="1"></div>
+      </div>
+      <div class="avatar-tag" style="left: 155.9px; top: 346px;">📍 Philippines · Remote</div>
+    </div><div class="stats-row" style="">
+      <div class="stat"><div class="stat-num" style="">15+</div><div class="stat-label" style="">Months Remote</div></div>
+      <div class="stat"><div class="stat-num" style="">US</div><div class="stat-label" style="">Timezone Ready</div></div>
+      <div class="stat" style=""><div class="stat-num" style="">3+</div><div class="stat-label" style="">Platforms Managed</div></div>
+    </div>
+  </div></section>
+
+
+
+<section id="services" style="">
+  <div class="section-inner" style="">
+    <div class="section-eyebrow" style="">What I offer</div>
+    <h2 class="section-title" style="">Services that move<br>your business forward</h2>
+    <div class="services-grid" style="">
+      <div class="service-card" style=""><div class="service-icon">🎨</div><div class="service-title" style="">Content Creation</div><p class="service-desc" style="">Eye-catching branded graphics, reels, carousels, and story assets designed in Canva — built to stop the scroll and grow your audience.</p></div>
+      <div class="service-card" style=""><div class="service-icon">📱</div><div class="service-title" style="">Social Media Management</div><p class="service-desc" style="">Full-channel management including daily posting, content calendars, scheduling, and performance reporting across platforms.</p></div>
+      <div class="service-card" style=""><div class="service-icon" style="">🎬</div><div class="service-title" style="">Video Editing</div><p class="service-desc" style="">Short-form video editing using CapCut — Reels, TikToks, and branded video ads optimized for engagement and reach.</p></div>
+      <div class="service-card" style=""><div class="service-icon">📋</div><div class="service-title">Admin &amp; Organization</div><p class="service-desc" style="">Email management, file organization, digital workflows, and calendar coordination using Google Workspace and Microsoft Office.</p></div>
+      <div class="service-card" style=""><div class="service-icon">🔍</div><div class="service-title" style="">Online Research</div><p class="service-desc" style="">Accurate, well-structured research and data entry — thorough, confidential, and delivered on time. Backed by PSA field experience.</p></div>
+      <div class="service-card" style=""><div class="service-icon">📊</div><div class="service-title" style="">Marketing Support</div><p class="service-desc" style="">Campaign coordination, engagement monitoring, and promotional planning to keep your digital presence growing consistently.</p></div>
+    </div>
+  </div>
+</section><section class="skills-section" id="skills" style="">
+  <div class="section-inner" style="">
+    <div class="section-eyebrow" style="">Skills &amp; Tools</div>
+    <h2 class="section-title" style="">Equipped to deliver<br>from day one</h2>
+    <div class="skills-wrapper" style="">
+      <div style="">
+        <div class="skill-group-title" style="">Core Competencies</div>
+        <div class="skill-item" style=""><div class="skill-name" style=""><span>Content Design (Canva)</span><span style="">95%</span></div><div class="skill-bar-bg" style=""><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><div class="skill-name" style=""><span>Social Media Management</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-name" style=""><span>Video Editing (CapCut)</span><span>85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-name" style=""><span>Admin &amp; Data Entry</span><span>92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div class="skill-item" style=""><div class="skill-name"><span style="">Written Communication (English)</span><span>88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      </div>
+      <div style="">
+        <div class="skill-group-title" style="">Tools I Use Daily</div>
+        <div class="tools-chips" style="">
+          <span class="chip" style="">Canva</span><span class="chip" style="">CapCut</span><span class="chip" style="">Google Workspace</span><span class="chip" style="">Microsoft Office</span><span class="chip" style="">Google Docs</span><span class="chip" style="">Google Sheets</span><span class="chip" style="">Gmail</span><span class="chip" style="">Google Drive</span><span class="chip" style="">Google Calendar</span><span class="chip" style="">Instagram</span><span class="chip" style="">Facebook</span><span class="chip">TikTok</span><span class="chip" style="">Content Scheduling Tools</span><span class="chip" style="">Remote Collaboration</span>
+        </div>
+        <div style="margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px;">
+          <div style="font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(212, 168, 83); margin-bottom: 0.8rem;">Soft Skills</div>
+          <div style="font-size: 0.9rem; color: rgba(250, 247, 242, 0.7); line-height: 1.9;">Self-managed · Detail-oriented · Night-shift adaptable · Proactive communicator · Deadline-driven · Confidentiality-aware</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="">
+  <div class="section-inner" style="">
+    <div class="section-eyebrow" style="">Work History</div>
+    <h2 class="section-title" style="">Where I've made<br>an impact</h2>
+    <div class="timeline">
+      <div class="timeline-item" style="">
+        <div class="timeline-date" style="">Jan 2025 — Apr 2026</div>
+        <div class="timeline-role" style="">Virtual Assistant &amp; Social Media Manager</div>
+        <div class="timeline-company" style="">US-Based Client (Remote · Night Shift)</div>
+        <ul class="timeline-bullets" style="">
+          <li style="">Designed branded ads, graphics, and short-form video content using Canva and CapCut</li>
+          <li style="">Managed daily posting across multiple channels, improving engagement and follower growth</li>
+          <li style="">Created diverse content formats: reels, stories, carousels, and static ads</li>
+          <li style="">Monitored metrics and coordinated promotional campaigns with regular reporting</li>
+          <li style="">Maintained content calendars, asset libraries, and organized file systems</li>
+          <li style="">Built a trusted long-term client relationship through 15+ months of consistent delivery</li>
+        </ul>
+      </div>
+      <div class="timeline-item" style="">
+        <div class="timeline-date" style="">Feb 2024</div>
+        <div class="timeline-role" style="">Field Data Collector</div>
+        <div class="timeline-company" style="">Philippine Statistics Authority (PSA) · Nabunturan, Davao de Oro</div>
+        <ul class="timeline-bullets" style="">
+          <li style="">Conducted structured household interviews for national demographic data collection</li>
+          <li style="">Maintained high accuracy in daily data encoding under government protocols</li>
+          <li style="">Handled sensitive personal information with strict confidentiality and ethical standards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-section" id="work" style="">
+  <div class="section-inner" style="">
+    <div class="section-eyebrow" style="">Portfolio</div>
+    <h2 class="section-title" style="">A glimpse of<br>what I create</h2>
+    <p style="color: rgb(122, 122, 114); font-size: 0.9rem; margin-bottom: 0px; max-width: 520px; line-height: 1.7;">These represent the types of work I deliver regularly. Ready to share actual samples upon request.</p>
+    <div class="portfolio-grid" style="">
+      <div class="portfolio-card" style=""><img src="/api/library/ifhy6axd7lvb865fynd86b2c" alt="1200x630wa" style="max-width: 100%; height: auto;"><div class="portfolio-info" style=""><div class="portfolio-tag" style="">Canva · Graphic Design</div><div class="portfolio-title" style="">Branded Ad Set — Product Promotions</div></div></div>
+      <div class="portfolio-card" style=""><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(44, 62, 45), rgb(74, 103, 65));" data-htmlpub-settled="1"><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(44, 62, 45), rgb(74, 103, 65));" data-htmlpub-settled="1"></div><span data-htmlpub-crop-frame="1" style="display: block; width: 100% !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 73600 / 58546.8 !important;"><img src="/api/library/crjz8sjk9en7qqsg63icppm1" alt="08451134d6c6420e226ae22ed9720152" style="max-width: none !important; height: auto !important; object-fit: cover; display: block !important; width: 100% !important; max-height: none !important; aspect-ratio: auto !important; transform: translate(0%, 0%) !important; transform-origin: left top !important;" data-htmlpub-crop="0,0,100,79.54723804019505"></span></div><div class="portfolio-info" style=""><div class="portfolio-title" style="">Short-Form Reels &amp; Story Videos</div><div class="portfolio-tag" style="">CapCut · Video Editing</div></div></div>
+      <div class="portfolio-card" style=""><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(212, 168, 83), rgb(196, 122, 90));">🗓️<span data-htmlpub-crop-frame="1" style="display: block; width: 100% !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 192000 / 131740 !important;"><img src="/api/library/zmu2599yvr9e7i79e17taixf" alt="vecter simple icon calender month of the year collection of calendar symbols vector" style="max-width: none !important; height: auto !important; display: block !important; width: 100% !important; max-height: none !important; aspect-ratio: auto !important; transform: translate(0%, -6.24512%) !important; transform-origin: left top !important;" data-htmlpub-crop="0,6.245119212708462,100,86.1046040564792"></span></div><div class="portfolio-info" style=""><div class="portfolio-tag" style="">Strategy · Planning</div><div class="portfolio-title" style="">Monthly Content Calendar System</div></div></div>
+      <div class="portfolio-card" style=""><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(26, 26, 24), rgb(68, 68, 64));"><br><span data-htmlpub-crop-frame="1" style="display: block; width: 100% !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 192000 / 118463 !important;"><img src="/api/library/ce7omcvdt4ncav3z9d21e5gx" alt="ae58df117360639.61253c390c055" style="max-width: none !important; height: auto !important; display: block !important; width: 100% !important; max-height: none !important; aspect-ratio: auto !important; transform: translate(0%, -10.6167%) !important; transform-origin: left top !important;" data-htmlpub-crop="0,10.61670400166191,100,78.922711676082"></span></div><div class="portfolio-info" style=""><div class="portfolio-tag" style="">Canva · Social Media</div><div class="portfolio-title" style="">Multi-Slide Carousel Posts</div></div></div>
+      <div class="portfolio-card" style=""><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(122, 122, 114), rgb(26, 26, 24));"><img src="/api/library/fq8rogo9n1gjjl1te69s7jip" alt="pipedrive crm dashboard power bi" style="max-width: 100%; height: auto;"><br></div><div class="portfolio-info" style=""><div class="portfolio-tag" style="">Admin · Reporting</div><div class="portfolio-title" style="">Engagement Reports &amp; Performance Tracking</div></div></div>
+      <div class="portfolio-card" style=""><div class="portfolio-thumb" style="background: linear-gradient(135deg, rgb(155, 91, 62), rgb(196, 122, 90));"><br><span data-htmlpub-crop-frame="1" style="display: block; width: 100% !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 192000 / 171316 !important;"></span><img src="/api/library/pveqjtjcud8mpysdwmdyisz0" alt="OIP (1)" style="max-width: 100%; height: auto;"><span data-htmlpub-crop-frame="1" style="display: block; width: 100% !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 192000 / 145836 !important;"></span><span data-htmlpub-crop-frame="1" style="display: block; width: auto !important; max-width: 100% !important; overflow: hidden !important; position: relative !important; aspect-ratio: 145536 / 145237 !important; height: auto !important; max-height: 100% !important; margin-left: auto !important; margin-right: auto !important;"></span></div><div class="portfolio-info" style=""><div class="portfolio-tag" style="">Canva · Instagram</div><div class="portfolio-title" style="">Story Templates &amp; Campaign Graphics</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section" style="">
+  <div class="section-inner" style="">
+    <div class="section-eyebrow" style="">Client Feedback</div>
+    <h2 class="section-title" style="">What clients say</h2>
+    <div class="testimonial-card" style="">
+      <div class="big-quote" style="">"</div>
+      <p class="testimonial-quote" style="">"Yna has been an absolute gem — reliable, creative, and always delivers on time. Her Capcut videos/ads elevated our brand visuals significantly, and she's incredibly easy to work with across time zones. I never have to follow up twice."</p>
+      <div class="testimonial-author" style="">— US-Based Client · Social Media &amp; Content Management, 2025–2026</div>
+    </div>
+    <p style="font-size: 0.82rem; color: rgb(122, 122, 114); margin-top: 1rem; font-style: italic;">*Testimonial available verbatim upon request</p>
+  </div>
+</section>
+
+<section class="contact-section" id="contact" style="">
+  <div class="section-inner" style="">
+    <div class="availability-badge" style=""><div class="availability-dot"></div>Open to new clients · Full-time &amp; Part-time</div>
+    <div class="section-eyebrow" style="">Let's work together</div>
+    <h2 class="section-title" style="">Ready to elevate<br>your brand?</h2>
+    <p style="color: rgba(250, 247, 242, 0.6); max-width: 480px; margin: 1rem auto 0px; font-size: 0.95rem; line-height: 1.8;">Whether you need consistent social content, a reliable VA, or a creative partner — I'm here and ready to deliver.</p>
+    <div class="contact-grid" style="">
+      <div class="contact-item"><div class="contact-label">Email</div><div class="contact-value" style=""><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7b1a191e17171a02151a161a09121e3b1c161a121755181416">[email&#160;protected]</a></div></div>
+      <div class="contact-divider"></div>
+      <div class="contact-item" style=""><div class="contact-label" style="">Phone / WhatsApp</div><div class="contact-value" style="">+63 970 763 5106</div></div>
+      <div class="contact-divider"></div>
+      <div class="contact-item" style=""><div class="contact-label" style="">Location</div><div class="contact-value" style="">Nabunturan, Davao de Oro · PH</div></div>
+      <div class="contact-divider"></div>
+      <div class="contact-item" style=""><div class="contact-label">Availability</div><div class="contact-value" style="">US Business Hours ✓</div></div>
+    </div>
+    <a href="https://abellaynamarie@gmail.com" class="btn-primary" style="font-size: 1rem; padding: 1rem 3rem;" target="_blank" rel="noopener noreferrer">Send me a message →</a>
+  </div>
+</section>
+
+<footer style="">© 2026 Yna Marie Abella · Virtual Assistant &amp; Social Media Manager · Philippines</footer>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
